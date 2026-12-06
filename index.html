@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://cdn.discordapp.com https://tr.rbxcdn.com https://ffqodoviftwjjokjknrj.supabase.co; connect-src https://ffqodoviftwjjokjknrj.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>KAGE - Authorization complete</title>
+  <style>
+    :root{color-scheme:dark;font-family:"Segoe UI Variable Text",Aptos,"Segoe UI",system-ui,sans-serif;background:#050506;color:#f4f4f5}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;padding:24px;background:radial-gradient(ellipse 62% 48% at 50% 14%,#151519 0,transparent 72%),linear-gradient(rgba(255,255,255,.017) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px),#050506;background-size:auto,48px 48px,48px 48px,auto}
+    .auth-page{display:flex;width:min(900px,100%);min-height:calc(100vh - 48px);margin:auto;flex-direction:column;align-items:center;justify-content:center}
+    .brand{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,290px);height:190px;margin:0 auto 4px}
+    .brand::after{content:"";position:absolute;z-index:-1;width:70px;height:70px;border-radius:50%;box-shadow:0 0 125px 42px rgba(255,255,255,.055)}
+    .brand-mark{position:relative;z-index:3;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 22px 30px rgba(0,0,0,.8)) drop-shadow(0 0 28px rgba(255,255,255,.12));animation:logoArrive 1.1s cubic-bezier(.16,1,.3,1) both,logoIdle 6.8s ease-in-out 1.1s infinite}
+    .brand-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(255,255,255,.075);border-radius:50%;pointer-events:none}
+    .brand-orbit-a{width:175px;height:92px;transform:translate(-50%,-50%) rotate(-17deg);animation:orbitDriftA 18s linear infinite}
+    .brand-orbit-b{width:238px;height:142px;border-color:rgba(255,255,255,.035);transform:translate(-50%,-50%) rotate(23deg);animation:orbitDriftB 28s linear infinite}
+    .brand-shine{position:absolute;left:17%;top:26%;width:92px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0;transform:rotate(-36deg);animation:shinePass 5.8s ease-in-out 1.5s infinite}
+    .auth-card{width:100%;padding:clamp(12px,3vw,26px);border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center}
+    h1{margin:0 0 12px;font-size:clamp(32px,6vw,48px);font-weight:760;line-height:1.08;letter-spacing:-.065em}
+    .intro{max-width:560px;margin:0 auto;color:#96969f;font-size:14px;line-height:1.75}
+    .identity-list{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:12px;width:min(620px,100%);margin:37px auto 27px}
+    .identity-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;min-width:0;min-height:168px;padding:13px;text-align:center}
+    .profile-avatar{position:relative;display:grid;place-items:center;width:82px;height:82px;overflow:visible;border:1px solid #3a3a42;border-radius:50%;background:linear-gradient(145deg,#27272d,#121215);color:#e7e7ec;font-size:19px;font-weight:700;box-shadow:0 0 38px rgba(255,255,255,.045)}
+    .profile-image{position:absolute;z-index:1;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+    .profile-decoration{position:absolute;z-index:2;inset:-12%;width:124%;height:124%;object-fit:contain;pointer-events:none;animation:decorationPulse 3.2s ease-in-out infinite}
+    [hidden]{display:none!important}
+    .identity-copy{display:flex;min-width:0;flex-direction:column;align-items:center;gap:4px}
+    .identity-label{color:#777780;font-size:8px;font-weight:700;letter-spacing:.15em}
+    .identity-copy strong{overflow:hidden;max-width:100%;color:#f1f1f4;font-size:14px;font-weight:620;text-overflow:ellipsis;white-space:nowrap}
+    .identity-copy small{overflow:hidden;color:#8b8b94;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+    .identity-link{display:flex;align-items:center;justify-content:center;gap:5px}
+    .identity-link i{width:8px;height:1px;background:linear-gradient(90deg,transparent,#55555d)}
+    .identity-link i:last-child{background:linear-gradient(90deg,#55555d,transparent)}
+    .identity-link b{display:grid;place-items:center;width:34px;height:34px;border:1px solid #55555d;border-radius:50%;background:#17171b;color:#f2f2f3;font-size:14px;box-shadow:0 0 0 5px #09090b}
+    .roblox-link-flow{display:grid;gap:9px;width:min(460px,100%);margin:0 auto 25px;text-align:left}
+    .roblox-link-flow label,.roblox-link-instructions{color:#96969f;font-size:12px;line-height:1.6}
+    .roblox-link-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+    .roblox-link-flow input,.roblox-link-flow button{min-height:40px;border:1px solid #34343b;border-radius:7px;background:#111114;color:#f4f4f5;font:inherit}
+    .roblox-link-flow input{min-width:0;padding:0 12px}
+    .roblox-link-flow button{padding:0 14px;cursor:pointer;font-size:12px;font-weight:650}
+    .roblox-link-flow button:disabled{cursor:wait;opacity:.55}
+    .roblox-link-flow button:hover:not(:disabled){border-color:#777780;background:#1a1a1f}
+    .roblox-link-status{min-height:18px;margin:0;color:#9d9da6;font-size:11px;line-height:1.6}
+    .roblox-challenge{display:grid;justify-items:start;gap:8px}
+    .roblox-challenge code{color:#fff;font-size:15px;font-weight:700;letter-spacing:.08em}
+    .return-note{margin:0;color:#777780;font-size:12px;line-height:1.7}
+    @keyframes decorationPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px #ffffff24)}50%{transform:scale(1.035);filter:drop-shadow(0 0 9px #ffffff42)}}
+    @keyframes logoArrive{0%{opacity:0;transform:translateX(42px) rotate(100deg) scale(.78)}100%{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
+    @keyframes logoIdle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(2deg) scale(1.035)}}
+    @keyframes orbitDriftA{from{transform:translate(-50%,-50%) rotate(-17deg)}to{transform:translate(-50%,-50%) rotate(343deg)}}
+    @keyframes orbitDriftB{from{transform:translate(-50%,-50%) rotate(23deg)}to{transform:translate(-50%,-50%) rotate(383deg)}}
+    @keyframes shinePass{0%,62%,100%{opacity:0;transform:translateX(-22px) rotate(-36deg)}70%{opacity:.42}82%{opacity:0;transform:translateX(92px) rotate(-36deg)}}
+    @media(prefers-reduced-motion:reduce){.brand-mark,.brand-orbit,.brand-shine,.profile-decoration{animation:none}}
+    @media(max-width:660px){body{padding:18px}.auth-page{min-height:calc(100vh - 36px)}.brand{height:158px}.brand-mark{width:98px;height:98px}.brand-orbit-a{width:150px;height:78px}.brand-orbit-b{width:205px;height:123px}.auth-card{padding:10px 0}.identity-list{grid-template-columns:1fr;gap:0;width:min(440px,100%);margin:24px auto}.identity-link{height:28px;transform:rotate(90deg)}.identity-card{min-height:132px;padding:8px}.profile-avatar{width:68px;height:68px}}
+  </style>
+</head>
+<body>
+  <main class="auth-page">
+    <div class="brand">
+      <span class="brand-orbit brand-orbit-a" aria-hidden="true"></span>
+      <span class="brand-orbit brand-orbit-b" aria-hidden="true"></span>
+      <span class="brand-shine" aria-hidden="true"></span>
+      <img class="brand-mark" id="brand-mark" alt="KAGE">
+    </div>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h1 id="auth-title">Successfully authorized</h1>
+      <p class="intro">Your Discord sign-in is connected. Return to KAGE to continue; your connected identities are shown below.</p>
+      <div class="identity-list">
+        <div class="identity-card">
+          <div class="profile-avatar">
+            <span id="discord-initial">D</span>
+            <img class="profile-image" id="discord-avatar" alt="" referrerpolicy="no-referrer" hidden>
+            <img class="profile-decoration" id="discord-decoration" alt="" aria-hidden="true" referrerpolicy="no-referrer" hidden>
+          </div>
+          <div class="identity-copy"><span class="identity-label">DISCORD</span><strong id="discord-name">Discord account</strong><small id="discord-handle">Connected account</small></div>
+        </div>
+        <div class="identity-link" aria-hidden="true"><i></i><b id="identity-link-mark">+</b><i></i></div>
+        <div class="identity-card">
+          <div class="profile-avatar">
+            <span id="roblox-initial">R</span>
+            <img class="profile-image" id="roblox-avatar" alt="" referrerpolicy="no-referrer" hidden>
+          </div>
+          <div class="identity-copy"><span class="identity-label">ROBLOX</span><strong id="roblox-name">Not linked</strong><small id="roblox-handle">Finish account setup in KAGE to connect Roblox.</small></div>
+        </div>
+      </div>
+      <div class="roblox-link-flow" id="roblox-link-flow" hidden>
+        <label for="roblox-user-id">Link your Roblox account with a profile verification</label>
+        <div class="roblox-link-form">
+          <input id="roblox-user-id" inputmode="numeric" autocomplete="off" placeholder="Roblox user ID" aria-label="Roblox user ID">
+          <button id="roblox-link-start" type="button">Get code</button>
+        </div>
+        <p class="roblox-link-status" id="roblox-link-status" role="status" aria-live="polite"></p>
+        <div class="roblox-challenge" id="roblox-challenge" hidden>
+          <span class="roblox-link-instructions">Add this exact code on its own line in your Roblox profile description, then verify. KAGE will not ask for your Roblox cookie or Open Cloud key.</span>
+          <code id="roblox-challenge-code"></code>
+          <button id="roblox-link-verify" type="button">Verify profile</button>
+        </div>
+      </div>
+      <p class="return-note">You can close this window after KAGE finishes signing you in.</p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const apiOrigin = "https://ffqodoviftwjjokjknrj.supabase.co";
+      const text = (key, maxLength = 100) => (params.get(key) || "").slice(0, maxLength);
+      let robloxLinkToken = text("rl", 64);
+      try {
+        if (robloxLinkToken) {
+          sessionStorage.setItem("kageRobloxLinkToken", robloxLinkToken);
+        } else {
+          robloxLinkToken = sessionStorage.getItem("kageRobloxLinkToken") || "";
+        }
+      } catch (error) {
+        console.warn("Roblox-link session could not be cached for page refreshes:", error);
+      }
+      if (text("rl", 64)) history.replaceState(null, "", location.pathname);
+      const safeImage = (value, allowedHost) => {
+        try {
+          const imageUrl = new URL(value);
+          return imageUrl.protocol === "https:" && !imageUrl.username && !imageUrl.password &&
+              !imageUrl.port && allowedHost(imageUrl.hostname)
+            ? imageUrl.href
+            : "";
+        } catch {
+          return "";
+        }
+      };
+      const setImage = (id, value, allowedHost) => {
+        const image = document.getElementById(id);
+        const source = safeImage(value, allowedHost);
+        if (source) {
+          image.src = source;
+          image.hidden = false;
+        }
+        image.addEventListener("error", () => {
+          image.hidden = true;
+        }, { once: true });
+      };
+      const initial = (name, fallback) => Array.from(name.trim())[0]?.toUpperCase() || fallback;
+
+      const discordName = text("dn") || "Discord account";
+      const discordHandle = text("dh");
+      document.getElementById("discord-name").textContent = discordName;
+      document.getElementById("discord-handle").textContent = discordHandle ? `@${discordHandle}` : "Connected account";
+      document.getElementById("discord-initial").textContent = initial(discordName, "D");
+      setImage("discord-avatar", text("da", 512), (host) => host === "cdn.discordapp.com");
+      setImage("discord-decoration", text("dd", 512), (host) => host === "cdn.discordapp.com");
+
+      const robloxName = text("rn");
+      const robloxHandle = text("rh");
+      document.getElementById("roblox-name").textContent = robloxName || "Not linked";
+      document.getElementById("roblox-handle").textContent = robloxName
+        ? (robloxHandle ? `@${robloxHandle}` : "Linked account")
+        : "Finish account setup in KAGE to connect Roblox.";
+      document.getElementById("roblox-initial").textContent = initial(robloxName, "R");
+      document.getElementById("identity-link-mark").textContent = robloxName ? "✓" : "+";
+      setImage("roblox-avatar", text("ra", 512), (host) => host === "tr.rbxcdn.com");
+      const linkFlow = document.getElementById("roblox-link-flow");
+      const linkStatus = document.getElementById("roblox-link-status");
+      const challengePanel = document.getElementById("roblox-challenge");
+      const apiBase = new URL("/functions/v1/kage-api/api/public/roblox/link", apiOrigin).href;
+      if (!robloxName && robloxLinkToken) {
+        linkFlow.hidden = false;
+        linkStatus.textContent = "Enter the Roblox user ID from your profile URL to begin.";
+      }
+      const linkRequest = async (action, data = {}) => {
+        const response = await fetch(`${apiBase}/${action}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          referrerPolicy: "no-referrer",
+          body: JSON.stringify({ linkToken: robloxLinkToken, ...data })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Roblox linking failed.");
+        return result;
+      };
+      document.getElementById("roblox-link-start").addEventListener("click", async () => {
+        const button = document.getElementById("roblox-link-start");
+        button.disabled = true;
+        challengePanel.hidden = true;
+        try {
+          const result = await linkRequest("start", {
+            robloxId: document.getElementById("roblox-user-id").value.trim()
+          });
+          document.getElementById("roblox-challenge-code").textContent = result.challenge;
+          linkStatus.textContent = `Profile found: ${result.displayName} (@${result.username}). Add the code below to its description.`;
+          challengePanel.hidden = false;
+        } catch (error) {
+          linkStatus.textContent = error.message || "Could not start Roblox verification.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+      document.getElementById("roblox-link-verify").addEventListener("click", async () => {
+        const button = document.getElementById("roblox-link-verify");
+        button.disabled = true;
+        try {
+          const result = await linkRequest("verify");
+          const displayName = result.displayName || result.username || "Roblox account";
+          document.getElementById("roblox-name").textContent = displayName;
+          document.getElementById("roblox-handle").textContent = result.username ? `@${result.username}` : "Linked account";
+          document.getElementById("roblox-initial").textContent = initial(displayName, "R");
+          document.getElementById("identity-link-mark").textContent = "✓";
+          setImage("roblox-avatar", result.avatarUrl, (host) => host === "tr.rbxcdn.com");
+          linkStatus.textContent = "Roblox account verified and linked.";
+          linkFlow.hidden = true;
+          sessionStorage.removeItem("kageRobloxLinkToken");
+          robloxLinkToken = "";
+        } catch (error) {
+          linkStatus.textContent = error.message || "Could not verify the Roblox profile.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+      const logo = document.getElementById("brand-mark");
+      logo.src = new URL("/functions/v1/kage-api/assets/kage-logo.png", apiOrigin).href;
+      logo.addEventListener("error", () => {
+        logo.hidden = true;
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>
