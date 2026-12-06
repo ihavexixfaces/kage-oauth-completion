@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://cdn.discordapp.com https://tr.rbxcdn.com https://ffqodoviftwjjokjknrj.supabase.co; connect-src https://ffqodoviftwjjokjknrj.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://cdn.discordapp.com https://tr.rbxcdn.com https://ffqodoviftwjjokjknrj.supabase.co; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <title>KAGE - Authorization complete</title>
   <style>
     :root{color-scheme:dark;font-family:"Segoe UI Variable Text",Aptos,"Segoe UI",system-ui,sans-serif;background:#050506;color:#f4f4f5}
@@ -36,17 +36,6 @@
     .identity-link i{width:8px;height:1px;background:linear-gradient(90deg,transparent,#55555d)}
     .identity-link i:last-child{background:linear-gradient(90deg,#55555d,transparent)}
     .identity-link b{display:grid;place-items:center;width:34px;height:34px;border:1px solid #55555d;border-radius:50%;background:#17171b;color:#f2f2f3;font-size:14px;box-shadow:0 0 0 5px #09090b}
-    .roblox-link-flow{display:grid;gap:9px;width:min(460px,100%);margin:0 auto 25px;text-align:left}
-    .roblox-link-flow label,.roblox-link-instructions{color:#96969f;font-size:12px;line-height:1.6}
-    .roblox-link-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-    .roblox-link-flow input,.roblox-link-flow button{min-height:40px;border:1px solid #34343b;border-radius:7px;background:#111114;color:#f4f4f5;font:inherit}
-    .roblox-link-flow input{min-width:0;padding:0 12px}
-    .roblox-link-flow button{padding:0 14px;cursor:pointer;font-size:12px;font-weight:650}
-    .roblox-link-flow button:disabled{cursor:wait;opacity:.55}
-    .roblox-link-flow button:hover:not(:disabled){border-color:#777780;background:#1a1a1f}
-    .roblox-link-status{min-height:18px;margin:0;color:#9d9da6;font-size:11px;line-height:1.6}
-    .roblox-challenge{display:grid;justify-items:start;gap:8px}
-    .roblox-challenge code{color:#fff;font-size:15px;font-weight:700;letter-spacing:.08em}
     .return-note{margin:0;color:#777780;font-size:12px;line-height:1.7}
     @keyframes decorationPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px #ffffff24)}50%{transform:scale(1.035);filter:drop-shadow(0 0 9px #ffffff42)}}
     @keyframes logoArrive{0%{opacity:0;transform:translateX(42px) rotate(100deg) scale(.78)}100%{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
@@ -87,19 +76,6 @@
           <div class="identity-copy"><span class="identity-label">ROBLOX</span><strong id="roblox-name">Not linked</strong><small id="roblox-handle">Finish account setup in KAGE to connect Roblox.</small></div>
         </div>
       </div>
-      <div class="roblox-link-flow" id="roblox-link-flow" hidden>
-        <label for="roblox-user-id">Link your Roblox account with a profile verification</label>
-        <div class="roblox-link-form">
-          <input id="roblox-user-id" inputmode="numeric" autocomplete="off" placeholder="Roblox user ID" aria-label="Roblox user ID">
-          <button id="roblox-link-start" type="button">Get code</button>
-        </div>
-        <p class="roblox-link-status" id="roblox-link-status" role="status" aria-live="polite"></p>
-        <div class="roblox-challenge" id="roblox-challenge" hidden>
-          <span class="roblox-link-instructions">Add this exact code on its own line in your Roblox profile description, then verify. KAGE will not ask for your Roblox cookie or Open Cloud key.</span>
-          <code id="roblox-challenge-code"></code>
-          <button id="roblox-link-verify" type="button">Verify profile</button>
-        </div>
-      </div>
       <p class="return-note">You can close this window after KAGE finishes signing you in.</p>
     </section>
   </main>
@@ -108,17 +84,6 @@
       const params = new URLSearchParams(location.search);
       const apiOrigin = "https://ffqodoviftwjjokjknrj.supabase.co";
       const text = (key, maxLength = 100) => (params.get(key) || "").slice(0, maxLength);
-      let robloxLinkToken = text("rl", 64);
-      try {
-        if (robloxLinkToken) {
-          sessionStorage.setItem("kageRobloxLinkToken", robloxLinkToken);
-        } else {
-          robloxLinkToken = sessionStorage.getItem("kageRobloxLinkToken") || "";
-        }
-      } catch (error) {
-        console.warn("Roblox-link session could not be cached for page refreshes:", error);
-      }
-      if (text("rl", 64)) history.replaceState(null, "", location.pathname);
       const safeImage = (value, allowedHost) => {
         try {
           const imageUrl = new URL(value);
@@ -156,68 +121,10 @@
       document.getElementById("roblox-name").textContent = robloxName || "Not linked";
       document.getElementById("roblox-handle").textContent = robloxName
         ? (robloxHandle ? `@${robloxHandle}` : "Linked account")
-        : "Finish account setup in KAGE to connect Roblox.";
+        : "Add your Roblox cookie and Open Cloud key in KAGE to show this account.";
       document.getElementById("roblox-initial").textContent = initial(robloxName, "R");
       document.getElementById("identity-link-mark").textContent = robloxName ? "✓" : "+";
       setImage("roblox-avatar", text("ra", 512), (host) => host === "tr.rbxcdn.com");
-      const linkFlow = document.getElementById("roblox-link-flow");
-      const linkStatus = document.getElementById("roblox-link-status");
-      const challengePanel = document.getElementById("roblox-challenge");
-      const apiBase = new URL("/functions/v1/kage-api/api/public/roblox/link", apiOrigin).href;
-      if (!robloxName && robloxLinkToken) {
-        linkFlow.hidden = false;
-        linkStatus.textContent = "Enter the Roblox user ID from your profile URL to begin.";
-      }
-      const linkRequest = async (action, data = {}) => {
-        const response = await fetch(`${apiBase}/${action}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          cache: "no-store",
-          referrerPolicy: "no-referrer",
-          body: JSON.stringify({ linkToken: robloxLinkToken, ...data })
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) throw new Error(result.message || "Roblox linking failed.");
-        return result;
-      };
-      document.getElementById("roblox-link-start").addEventListener("click", async () => {
-        const button = document.getElementById("roblox-link-start");
-        button.disabled = true;
-        challengePanel.hidden = true;
-        try {
-          const result = await linkRequest("start", {
-            robloxId: document.getElementById("roblox-user-id").value.trim()
-          });
-          document.getElementById("roblox-challenge-code").textContent = result.challenge;
-          linkStatus.textContent = `Profile found: ${result.displayName} (@${result.username}). Add the code below to its description.`;
-          challengePanel.hidden = false;
-        } catch (error) {
-          linkStatus.textContent = error.message || "Could not start Roblox verification.";
-        } finally {
-          button.disabled = false;
-        }
-      });
-      document.getElementById("roblox-link-verify").addEventListener("click", async () => {
-        const button = document.getElementById("roblox-link-verify");
-        button.disabled = true;
-        try {
-          const result = await linkRequest("verify");
-          const displayName = result.displayName || result.username || "Roblox account";
-          document.getElementById("roblox-name").textContent = displayName;
-          document.getElementById("roblox-handle").textContent = result.username ? `@${result.username}` : "Linked account";
-          document.getElementById("roblox-initial").textContent = initial(displayName, "R");
-          document.getElementById("identity-link-mark").textContent = "✓";
-          setImage("roblox-avatar", result.avatarUrl, (host) => host === "tr.rbxcdn.com");
-          linkStatus.textContent = "Roblox account verified and linked.";
-          linkFlow.hidden = true;
-          sessionStorage.removeItem("kageRobloxLinkToken");
-          robloxLinkToken = "";
-        } catch (error) {
-          linkStatus.textContent = error.message || "Could not verify the Roblox profile.";
-        } finally {
-          button.disabled = false;
-        }
-      });
       const logo = document.getElementById("brand-mark");
       logo.src = new URL("/functions/v1/kage-api/assets/kage-logo.png", apiOrigin).href;
       logo.addEventListener("error", () => {
